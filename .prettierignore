@@ -1,0 +1,17 @@
+node_modules
+dist
+build
+coverage
+.next
+.cache
+*.min.js
+*.min.css
+public/robots.txt
+public/sitemap.xml
+.env*
+.git
+CHANGELOG.md
+*.lock
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

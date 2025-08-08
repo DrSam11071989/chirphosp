@@ -1,0 +1,371 @@
+# Club & Hospitality Intelligence Platform - Microservices Architecture
+# Production-ready Docker Compose configuration with PostgreSQL
+
+version: '3.8'
+
+networks:
+  chirp-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+volumes:
+  postgres_data:
+  redis_data:
+  prometheus_data:
+  grafana_data:
+
+services:
+  # =============================================================================
+  # INFRASTRUCTURE SERVICES
+  # =============================================================================
+  
+  postgres:
+    image: postgres:15-alpine
+    container_name: chirp-postgres
+    environment:
+      POSTGRES_DB: chirp_platform
+      POSTGRES_USER: chirp_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ChirpSecure2024!}
+      POSTGRES_HOST_AUTH_METHOD: md5
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+      - ./database/schemas:/schemas:ro
+    ports:
+      - "5432:5432"
+    networks:
+      chirp-network:
+        ipv4_address: 172.20.0.10
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chirp_admin -d chirp_platform"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: chirp-redis
+    command: redis-server --requirepass ${REDIS_PASSWORD:-ChirpCache2024!}
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      chirp-network:
+        ipv4_address: 172.20.0.11
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # =============================================================================
+  # CORE MICROSERVICES
+  # =============================================================================
+
+  api-gateway:
+    build:
+      context: ./services/api-gateway
+      dockerfile: Dockerfile
+    container_name: chirp-api-gateway
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      REDIS_URL: redis://default:${REDIS_PASSWORD:-ChirpCache2024!}@redis:6379
+      AUTH_SERVICE_URL: http://auth-service:3001
+      USER_SERVICE_URL: http://user-service:3002
+      CLUB_SERVICE_URL: http://club-service:3003
+      ANALYTICS_SERVICE_URL: http://analytics-service:3004
+      EVENT_SERVICE_URL: http://event-service:3005
+      FEEDBACK_SERVICE_URL: http://feedback-service:3006
+      NOTIFICATION_SERVICE_URL: http://notification-service:3007
+      JWT_SECRET: ${JWT_SECRET:-ChirpJWTSecret2024VerySecureKey}
+      API_RATE_LIMIT: 1000
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+    ports:
+      - "3000:3000"
+    networks:
+      chirp-network:
+        ipv4_address: 172.20.0.20
+    depends_on:
+      - redis
+      - auth-service
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  auth-service:
+    build:
+      context: ./services/auth-service
+      dockerfile: Dockerfile
+    container_name: chirp-auth-service
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgresql://chirp_admin:${POSTGRES_PASSWORD:-ChirpSecure2024!}@postgres:5432/chirp_platform
+      REDIS_URL: redis://default:${REDIS_PASSWORD:-ChirpCache2024!}@redis:6379
+      JWT_SECRET: ${JWT_SECRET:-ChirpJWTSecret2024VerySecureKey}
+      JWT_EXPIRES_IN: 24h
+      BCRYPT_ROUNDS: 12
+      MFA_SECRET: ${MFA_SECRET:-ChirpMFASecret2024}
+    networks:
+      chirp-network:
+        ipv4_address: 172.20.0.21
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  user-service:
+    build:
+      context: ./services/user-service
+      dockerfile: Dockerfile
+    container_name: chirp-user-service
+    environment:
+      NODE_ENV: production
+      PORT: 3002
+      DATABASE_URL: postgresql://chirp_admin:${POSTGRES_PASSWORD:-ChirpSecure2024!}@postgres:5432/chirp_platform
+      REDIS_URL: redis://default:${REDIS_PASSWORD:-ChirpCache2024!}@redis:6379
+      JWT_SECRET: ${JWT_SECRET:-ChirpJWTSecret2024VerySecureKey}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-ChirpEncryptionKey2024}
+    networks:
+      chirp-network:
+        ipv4_address: 172.20.0.22
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  club-service:
+    build:
+      context: ./services/club-service
+      dockerfile: Dockerfile
+    container_name: chirp-club-service
+    environment:
+      NODE_ENV: production
+      PORT: 3003
+      DATABASE_URL: postgresql://chirp_admin:${POSTGRES_PASSWORD:-ChirpSecure2024!}@postgres:5432/chirp_platform
+      REDIS_URL: redis://default:${REDIS_PASSWORD:-ChirpCache2024!}@redis:6379
+      JWT_SECRET: ${JWT_SECRET:-ChirpJWTSecret2024VerySecureKey}
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY}
+    networks:
+      chirp-network:
+        ipv4_address: 172.20.0.23
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  analytics-service:
+    build:
+      context: ./services/analytics-service
+      dockerfile: Dockerfile
+    container_name: chirp-analytics-service
+    environment:
+      NODE_ENV: production
+      PORT: 3004
+      DATABASE_URL: postgresql://chirp_admin:${POSTGRES_PASSWORD:-ChirpSecure2024!}@postgres:5432/chirp_platform
+      REDIS_URL: redis://default:${REDIS_PASSWORD:-ChirpCache2024!}@redis:6379
+      JWT_SECRET: ${JWT_SECRET:-ChirpJWTSecret2024VerySecureKey}
+      ML_MODEL_ENDPOINT: ${ML_MODEL_ENDPOINT}
+    networks:
+      chirp-network:
+        ipv4_address: 172.20.0.24
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3004/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  event-service:
+    build:
+      context: ./services/event-service
+      dockerfile: Dockerfile
+    container_name: chirp-event-service
+    environment:
+      NODE_ENV: production
+      PORT: 3005
+      DATABASE_URL: postgresql://chirp_admin:${POSTGRES_PASSWORD:-ChirpSecure2024!}@postgres:5432/chirp_platform
+      REDIS_URL: redis://default:${REDIS_PASSWORD:-ChirpCache2024!}@redis:6379
+      JWT_SECRET: ${JWT_SECRET:-ChirpJWTSecret2024VerySecureKey}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+      EMAIL_SERVICE_URL: ${EMAIL_SERVICE_URL}
+    networks:
+      chirp-network:
+        ipv4_address: 172.20.0.25
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3005/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  feedback-service:
+    build:
+      context: ./services/feedback-service
+      dockerfile: Dockerfile
+    container_name: chirp-feedback-service
+    environment:
+      NODE_ENV: production
+      PORT: 3006
+      DATABASE_URL: postgresql://chirp_admin:${POSTGRES_PASSWORD:-ChirpSecure2024!}@postgres:5432/chirp_platform
+      REDIS_URL: redis://default:${REDIS_PASSWORD:-ChirpCache2024!}@redis:6379
+      JWT_SECRET: ${JWT_SECRET:-ChirpJWTSecret2024VerySecureKey}
+      SENTIMENT_API_KEY: ${SENTIMENT_API_KEY}
+      AI_SERVICE_URL: ${AI_SERVICE_URL}
+    networks:
+      chirp-network:
+        ipv4_address: 172.20.0.26
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3006/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  notification-service:
+    build:
+      context: ./services/notification-service
+      dockerfile: Dockerfile
+    container_name: chirp-notification-service
+    environment:
+      NODE_ENV: production
+      PORT: 3007
+      DATABASE_URL: postgresql://chirp_admin:${POSTGRES_PASSWORD:-ChirpSecure2024!}@postgres:5432/chirp_platform
+      REDIS_URL: redis://default:${REDIS_PASSWORD:-ChirpCache2024!}@redis:6379
+      JWT_SECRET: ${JWT_SECRET:-ChirpJWTSecret2024VerySecureKey}
+      SENDGRID_API_KEY: ${SENDGRID_API_KEY}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN}
+      PUSH_NOTIFICATION_KEY: ${PUSH_NOTIFICATION_KEY}
+    networks:
+      chirp-network:
+        ipv4_address: 172.20.0.27
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3007/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # =============================================================================
+  # MONITORING & OBSERVABILITY
+  # =============================================================================
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: chirp-prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--web.enable-lifecycle'
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      chirp-network:
+        ipv4_address: 172.20.0.30
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: chirp-grafana
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana:/etc/grafana/provisioning
+    ports:
+      - "3001:3000"
+    networks:
+      chirp-network:
+        ipv4_address: 172.20.0.31
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    container_name: chirp-jaeger
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+    ports:
+      - "16686:16686"
+      - "14268:14268"
+    networks:
+      chirp-network:
+        ipv4_address: 172.20.0.32
+    restart: unless-stopped
+
+  # =============================================================================
+  # DEVELOPMENT & TESTING
+  # =============================================================================
+
+  adminer:
+    image: adminer:latest
+    container_name: chirp-adminer
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    ports:
+      - "8080:8080"
+    networks:
+      chirp-network:
+        ipv4_address: 172.20.0.40
+    depends_on:
+      - postgres
+    restart: unless-stopped
+    profiles:
+      - development

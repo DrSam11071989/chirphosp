@@ -1,0 +1,1274 @@
+{
+  "users": {
+    "platformAdmins": [
+      {
+        "id": "pa-001",
+        "username": "admin",
+        "password": "admin",
+        "email": "admin@chirp.com",
+        "name": "Alexander Sterling",
+        "role": "platform-admin",
+        "avatar": "AS",
+        "title": "Platform Administrator",
+        "permissions": ["*"],
+        "createdAt": "2023-01-15T10:00:00Z",
+        "lastLogin": "2024-01-20T09:30:00Z"
+      },
+      {
+        "id": "pa-002",
+        "username": "superadmin",
+        "password": "superadmin",
+        "email": "superadmin@chirp.com",
+        "name": "Victoria Ashworth",
+        "role": "platform-admin",
+        "avatar": "VA",
+        "title": "Senior Platform Administrator",
+        "permissions": ["*"],
+        "createdAt": "2023-01-10T08:00:00Z",
+        "lastLogin": "2024-01-19T14:15:00Z"
+      },
+      {
+        "id": "pa-003",
+        "username": "systemadmin",
+        "password": "systemadmin",
+        "email": "system@chirp.com",
+        "name": "Marcus Thompson",
+        "role": "platform-admin",
+        "avatar": "MT",
+        "title": "System Administrator",
+        "permissions": ["*"],
+        "createdAt": "2023-02-01T12:00:00Z",
+        "lastLogin": "2024-01-18T16:45:00Z"
+      },
+      {
+        "id": "pa-004",
+        "username": "dataadmin",
+        "password": "dataadmin",
+        "email": "data@chirp.com",
+        "name": "Sophie Richardson",
+        "role": "platform-admin",
+        "avatar": "SR",
+        "title": "Data Administrator",
+        "permissions": ["*"],
+        "createdAt": "2023-02-15T11:30:00Z",
+        "lastLogin": "2024-01-17T13:20:00Z"
+      },
+      {
+        "id": "pa-005",
+        "username": "securityadmin",
+        "password": "securityadmin",
+        "email": "security@chirp.com",
+        "name": "David Chen",
+        "role": "platform-admin",
+        "avatar": "DC",
+        "title": "Security Administrator",
+        "permissions": ["*"],
+        "createdAt": "2023-03-01T09:15:00Z",
+        "lastLogin": "2024-01-16T10:30:00Z"
+      },
+      {
+        "id": "pa-006",
+        "username": "opsadmin",
+        "password": "opsadmin",
+        "email": "ops@chirp.com",
+        "name": "Emily Watson",
+        "role": "platform-admin",
+        "avatar": "EW",
+        "title": "Operations Administrator",
+        "permissions": ["*"],
+        "createdAt": "2023-03-15T14:00:00Z",
+        "lastLogin": "2024-01-15T11:45:00Z"
+      },
+      {
+        "id": "pa-007",
+        "username": "supportadmin",
+        "password": "supportadmin",
+        "email": "support@chirp.com",
+        "name": "Robert Martinez",
+        "role": "platform-admin",
+        "avatar": "RM",
+        "title": "Support Administrator",
+        "permissions": ["*"],
+        "createdAt": "2023-04-01T10:30:00Z",
+        "lastLogin": "2024-01-14T15:20:00Z"
+      },
+      {
+        "id": "pa-008",
+        "username": "devadmin",
+        "password": "devadmin",
+        "email": "dev@chirp.com",
+        "name": "Jennifer Liu",
+        "role": "platform-admin",
+        "avatar": "JL",
+        "title": "Development Administrator",
+        "permissions": ["*"],
+        "createdAt": "2023-04-15T13:45:00Z",
+        "lastLogin": "2024-01-13T09:10:00Z"
+      },
+      {
+        "id": "pa-009",
+        "username": "qaadmin",
+        "password": "qaadmin",
+        "email": "qa@chirp.com",
+        "name": "Michael Foster",
+        "role": "platform-admin",
+        "avatar": "MF",
+        "title": "Quality Assurance Administrator",
+        "permissions": ["*"],
+        "createdAt": "2023-05-01T08:20:00Z",
+        "lastLogin": "2024-01-12T12:35:00Z"
+      },
+      {
+        "id": "pa-010",
+        "username": "bizadmin",
+        "password": "bizadmin",
+        "email": "business@chirp.com",
+        "name": "Catherine Moore",
+        "role": "platform-admin",
+        "avatar": "CM",
+        "title": "Business Administrator",
+        "permissions": ["*"],
+        "createdAt": "2023-05-15T16:10:00Z",
+        "lastLogin": "2024-01-11T14:50:00Z"
+      }
+    ],
+    "clubAdmins": [
+      {
+        "id": "ca-001",
+        "username": "manager",
+        "password": "manager",
+        "email": "manager@riverside.club",
+        "name": "Sarah Martinez",
+        "role": "club-admin",
+        "avatar": "SM",
+        "title": "General Manager",
+        "club": "Riverside Country Club",
+        "permissions": ["member-management", "event-management", "feedback-view"],
+        "createdAt": "2023-01-20T09:00:00Z",
+        "lastLogin": "2024-01-20T08:15:00Z"
+      },
+      {
+        "id": "ca-002",
+        "username": "clubadmin",
+        "password": "clubadmin",
+        "email": "admin@oceanview.club",
+        "name": "James Wellington",
+        "role": "club-admin",
+        "avatar": "JW",
+        "title": "Club Administrator",
+        "club": "Oceanview Golf Resort",
+        "permissions": ["member-management", "event-management", "feedback-view"],
+        "createdAt": "2023-01-25T10:30:00Z",
+        "lastLogin": "2024-01-19T15:20:00Z"
+      },
+      {
+        "id": "ca-003",
+        "username": "eventmanager",
+        "password": "eventmanager",
+        "email": "events@metropolitan.club",
+        "name": "Alexandra Sterling",
+        "role": "club-admin",
+        "avatar": "AS",
+        "title": "Event Manager",
+        "club": "Metropolitan Tennis Club",
+        "permissions": ["event-management", "member-communication"],
+        "createdAt": "2023-02-05T11:45:00Z",
+        "lastLogin": "2024-01-18T12:30:00Z"
+      },
+      {
+        "id": "ca-004",
+        "username": "memberadmin",
+        "password": "memberadmin",
+        "email": "members@grandview.club",
+        "name": "Richard Pemberton",
+        "role": "club-admin",
+        "avatar": "RP",
+        "title": "Membership Director",
+        "club": "Grandview Athletic Club",
+        "permissions": ["member-management", "feedback-view"],
+        "createdAt": "2023-02-10T14:20:00Z",
+        "lastLogin": "2024-01-17T16:45:00Z"
+      },
+      {
+        "id": "ca-005",
+        "username": "concierge",
+        "password": "concierge",
+        "email": "concierge@prestige.club",
+        "name": "Isabella Romano",
+        "role": "club-admin",
+        "avatar": "IR",
+        "title": "Concierge Manager",
+        "club": "Prestige City Club",
+        "permissions": ["member-communication", "event-management"],
+        "createdAt": "2023-02-15T09:15:00Z",
+        "lastLogin": "2024-01-16T13:10:00Z"
+      },
+      {
+        "id": "ca-006",
+        "username": "foodmanager",
+        "password": "foodmanager",
+        "email": "dining@elite.club",
+        "name": "Thomas Anderson",
+        "role": "club-admin",
+        "avatar": "TA",
+        "title": "Food & Beverage Manager",
+        "club": "Elite Dining Club",
+        "permissions": ["event-management", "feedback-view"],
+        "createdAt": "2023-02-20T12:40:00Z",
+        "lastLogin": "2024-01-15T10:25:00Z"
+      },
+      {
+        "id": "ca-007",
+        "username": "wellness",
+        "password": "wellness",
+        "email": "wellness@harmony.club",
+        "name": "Dr. Sophia Williams",
+        "role": "club-admin",
+        "avatar": "SW",
+        "title": "Wellness Director",
+        "club": "Harmony Wellness Club",
+        "permissions": ["member-management", "event-management"],
+        "createdAt": "2023-02-25T15:30:00Z",
+        "lastLogin": "2024-01-14T14:40:00Z"
+      },
+      {
+        "id": "ca-008",
+        "username": "sports",
+        "password": "sports",
+        "email": "sports@champion.club",
+        "name": "Marcus Johnson",
+        "role": "club-admin",
+        "avatar": "MJ",
+        "title": "Sports Director",
+        "club": "Champions Sports Club",
+        "permissions": ["event-management", "member-communication"],
+        "createdAt": "2023-03-01T08:50:00Z",
+        "lastLogin": "2024-01-13T11:15:00Z"
+      },
+      {
+        "id": "ca-009",
+        "username": "facilities",
+        "password": "facilities",
+        "email": "facilities@luxury.club",
+        "name": "Helena Blackwood",
+        "role": "club-admin",
+        "avatar": "HB",
+        "title": "Facilities Manager",
+        "club": "Luxury Resort Club",
+        "permissions": ["member-management", "feedback-view"],
+        "createdAt": "2023-03-05T13:25:00Z",
+        "lastLogin": "2024-01-12T09:35:00Z"
+      },
+      {
+        "id": "ca-010",
+        "username": "social",
+        "password": "social",
+        "email": "social@heritage.club",
+        "name": "Victoria Ashford",
+        "role": "club-admin",
+        "avatar": "VA",
+        "title": "Social Director",
+        "club": "Heritage Society Club",
+        "permissions": ["event-management", "member-communication"],
+        "createdAt": "2023-03-10T16:10:00Z",
+        "lastLogin": "2024-01-11T12:20:00Z"
+      }
+    ],
+    "members": [
+      {
+        "id": "mb-001",
+        "username": "member",
+        "password": "member",
+        "email": "member@riverside.club",
+        "name": "Alexander Pemberton III",
+        "role": "club-member",
+        "avatar": "AP",
+        "title": "Platinum Elite Member",
+        "club": "Riverside Country Club",
+        "tier": "Platinum",
+        "memberSince": "2020-06-15",
+        "preferences": {
+          "dining": ["fine-dining", "wine-pairing"],
+          "activities": ["golf", "tennis"],
+          "events": ["social", "cultural"]
+        },
+        "profile": {
+          "phone": "+1-555-0101",
+          "address": "123 Elite Avenue, Beverly Hills, CA 90210",
+          "interests": ["Golf", "Wine Collection", "Art"]
+        },
+        "createdAt": "2020-06-15T10:00:00Z",
+        "lastLogin": "2024-01-20T07:30:00Z"
+      },
+      {
+        "id": "mb-002",
+        "username": "goldmember",
+        "password": "goldmember",
+        "email": "charles@oceanview.club",
+        "name": "Charles Windsor",
+        "role": "club-member",
+        "avatar": "CW",
+        "title": "Gold Member",
+        "club": "Oceanview Golf Resort",
+        "tier": "Gold",
+        "memberSince": "2021-03-20",
+        "preferences": {
+          "dining": ["seafood", "international"],
+          "activities": ["golf", "sailing"],
+          "events": ["sports", "networking"]
+        },
+        "profile": {
+          "phone": "+1-555-0102",
+          "address": "456 Ocean Drive, Malibu, CA 90265",
+          "interests": ["Sailing", "Photography", "Travel"]
+        },
+        "createdAt": "2021-03-20T14:15:00Z",
+        "lastLogin": "2024-01-19T18:45:00Z"
+      },
+      {
+        "id": "mb-003",
+        "username": "silvermember",
+        "password": "silvermember",
+        "email": "diana@metropolitan.club",
+        "name": "Diana Thornfield",
+        "role": "club-member",
+        "avatar": "DT",
+        "title": "Silver Member",
+        "club": "Metropolitan Tennis Club",
+        "tier": "Silver",
+        "memberSince": "2022-01-10",
+        "preferences": {
+          "dining": ["healthy", "vegetarian"],
+          "activities": ["tennis", "fitness"],
+          "events": ["wellness", "social"]
+        },
+        "profile": {
+          "phone": "+1-555-0103",
+          "address": "789 Tennis Court Lane, Beverly Hills, CA 90212",
+          "interests": ["Tennis", "Wellness", "Cooking"]
+        },
+        "createdAt": "2022-01-10T09:30:00Z",
+        "lastLogin": "2024-01-18T16:20:00Z"
+      },
+      {
+        "id": "mb-004",
+        "username": "executive",
+        "password": "executive",
+        "email": "robert@grandview.club",
+        "name": "Robert Sterling",
+        "role": "club-member",
+        "avatar": "RS",
+        "title": "Executive Member",
+        "club": "Grandview Athletic Club",
+        "tier": "Diamond",
+        "memberSince": "2019-09-05",
+        "preferences": {
+          "dining": ["business-lunch", "wine-bar"],
+          "activities": ["fitness", "swimming"],
+          "events": ["business", "networking"]
+        },
+        "profile": {
+          "phone": "+1-555-0104",
+          "address": "321 Executive Plaza, Manhattan, NY 10001",
+          "interests": ["Business", "Fitness", "Technology"]
+        },
+        "createdAt": "2019-09-05T11:45:00Z",
+        "lastLogin": "2024-01-17T08:15:00Z"
+      },
+      {
+        "id": "mb-005",
+        "username": "cultural",
+        "password": "cultural",
+        "email": "sophia@prestige.club",
+        "name": "Sophia Blackwell",
+        "role": "club-member",
+        "avatar": "SB",
+        "title": "Cultural Patron",
+        "club": "Prestige City Club",
+        "tier": "Platinum",
+        "memberSince": "2020-11-30",
+        "preferences": {
+          "dining": ["fine-dining", "cultural-cuisine"],
+          "activities": ["art-gallery", "theater"],
+          "events": ["cultural", "arts"]
+        },
+        "profile": {
+          "phone": "+1-555-0105",
+          "address": "654 Art District, SoHo, NY 10012",
+          "interests": ["Art", "Theater", "Literature"]
+        },
+        "createdAt": "2020-11-30T15:20:00Z",
+        "lastLogin": "2024-01-16T19:30:00Z"
+      },
+      {
+        "id": "mb-006",
+        "username": "gourmet",
+        "password": "gourmet",
+        "email": "anthony@elite.club",
+        "name": "Anthony Rousseau",
+        "role": "club-member",
+        "avatar": "AR",
+        "title": "Gourmet Enthusiast",
+        "club": "Elite Dining Club",
+        "tier": "Gold",
+        "memberSince": "2021-07-12",
+        "preferences": {
+          "dining": ["chef-table", "wine-pairing", "michelin"],
+          "activities": ["cooking-classes", "wine-tasting"],
+          "events": ["culinary", "wine-events"]
+        },
+        "profile": {
+          "phone": "+1-555-0106",
+          "address": "987 Culinary Boulevard, Napa Valley, CA 94558",
+          "interests": ["Gourmet Cooking", "Wine", "Food Criticism"]
+        },
+        "createdAt": "2021-07-12T12:10:00Z",
+        "lastLogin": "2024-01-15T20:45:00Z"
+      },
+      {
+        "id": "mb-007",
+        "username": "wellness",
+        "password": "wellness",
+        "email": "miranda@harmony.club",
+        "name": "Dr. Miranda Hayes",
+        "role": "club-member",
+        "avatar": "MH",
+        "title": "Wellness Expert",
+        "club": "Harmony Wellness Club",
+        "tier": "Diamond",
+        "memberSince": "2020-04-25",
+        "preferences": {
+          "dining": ["organic", "plant-based", "superfood"],
+          "activities": ["yoga", "meditation", "spa"],
+          "events": ["wellness", "health-seminars"]
+        },
+        "profile": {
+          "phone": "+1-555-0107",
+          "address": "147 Wellness Way, Sedona, AZ 86336",
+          "interests": ["Holistic Health", "Meditation", "Nutrition"]
+        },
+        "createdAt": "2020-04-25T08:40:00Z",
+        "lastLogin": "2024-01-14T06:30:00Z"
+      },
+      {
+        "id": "mb-008",
+        "username": "athlete",
+        "password": "athlete",
+        "email": "marcus@champion.club",
+        "name": "Marcus Champion",
+        "role": "club-member",
+        "avatar": "MC",
+        "title": "Sports Enthusiast",
+        "club": "Champions Sports Club",
+        "tier": "Platinum",
+        "memberSince": "2021-02-18",
+        "preferences": {
+          "dining": ["protein-rich", "sports-nutrition"],
+          "activities": ["all-sports", "personal-training"],
+          "events": ["sports", "competitions"]
+        },
+        "profile": {
+          "phone": "+1-555-0108",
+          "address": "258 Champion Drive, Miami, FL 33101",
+          "interests": ["Professional Sports", "Fitness", "Competition"]
+        },
+        "createdAt": "2021-02-18T13:55:00Z",
+        "lastLogin": "2024-01-13T17:20:00Z"
+      },
+      {
+        "id": "mb-009",
+        "username": "luxury",
+        "password": "luxury",
+        "email": "elizabeth@luxury.club",
+        "name": "Elizabeth Vanderbilt",
+        "role": "club-member",
+        "avatar": "EV",
+        "title": "Luxury Connoisseur",
+        "club": "Luxury Resort Club",
+        "tier": "Diamond",
+        "memberSince": "2019-12-01",
+        "preferences": {
+          "dining": ["luxury-experience", "private-chef"],
+          "activities": ["spa", "private-events"],
+          "events": ["exclusive", "luxury"]
+        },
+        "profile": {
+          "phone": "+1-555-0109",
+          "address": "369 Luxury Lane, Aspen, CO 81611",
+          "interests": ["Luxury Travel", "Fashion", "Philanthropy"]
+        },
+        "createdAt": "2019-12-01T16:25:00Z",
+        "lastLogin": "2024-01-12T14:10:00Z"
+      },
+      {
+        "id": "mb-010",
+        "username": "heritage",
+        "password": "heritage",
+        "email": "william@heritage.club",
+        "name": "William Heritage IV",
+        "role": "club-member",
+        "avatar": "WH",
+        "title": "Legacy Member",
+        "club": "Heritage Society Club",
+        "tier": "Platinum",
+        "memberSince": "2018-05-15",
+        "preferences": {
+          "dining": ["traditional", "vintage-wines"],
+          "activities": ["history-tours", "library"],
+          "events": ["heritage", "educational"]
+        },
+        "profile": {
+          "phone": "+1-555-0110",
+          "address": "741 Heritage Hill, Boston, MA 02108",
+          "interests": ["History", "Genealogy", "Antiques"]
+        },
+        "createdAt": "2018-05-15T10:35:00Z",
+        "lastLogin": "2024-01-11T15:50:00Z"
+      }
+    ]
+  },
+  "clubs": [
+    {
+      "id": "club-001",
+      "name": "Riverside Country Club",
+      "type": "country-club",
+      "established": "1925",
+      "location": {
+        "address": "1000 Riverside Drive",
+        "city": "Beverly Hills",
+        "state": "California",
+        "zipCode": "90210",
+        "country": "United States",
+        "coordinates": {
+          "latitude": 34.0736,
+          "longitude": -118.4004
+        }
+      },
+      "memberCount": 850,
+      "maxCapacity": 1200,
+      "features": [
+        "18-hole championship golf course",
+        "Olympic-size swimming pool",
+        "Tennis courts (6 courts)",
+        "Fine dining restaurant",
+        "Private event spaces",
+        "Wellness center",
+        "Concierge services"
+      ],
+      "amenities": {
+        "golf": true,
+        "tennis": true,
+        "swimming": true,
+        "dining": true,
+        "spa": true,
+        "fitness": true,
+        "events": true
+      },
+      "membershipTiers": ["Silver", "Gold", "Platinum", "Diamond"],
+      "settings": {
+        "timezone": "America/Los_Angeles",
+        "businessHours": {
+          "monday": "6:00-22:00",
+          "tuesday": "6:00-22:00",
+          "wednesday": "6:00-22:00",
+          "thursday": "6:00-22:00",
+          "friday": "6:00-23:00",
+          "saturday": "6:00-23:00",
+          "sunday": "7:00-21:00"
+        },
+        "contactInfo": {
+          "phone": "+1-310-555-0001",
+          "email": "info@riverside.club",
+          "website": "https://riverside.club"
+        }
+      }
+    },
+    {
+      "id": "club-002",
+      "name": "Oceanview Golf Resort",
+      "type": "golf-club",
+      "established": "1932",
+      "location": {
+        "address": "2500 Ocean Boulevard",
+        "city": "Malibu",
+        "state": "California",
+        "zipCode": "90265",
+        "country": "United States",
+        "coordinates": {
+          "latitude": 34.0259,
+          "longitude": -118.7798
+        }
+      },
+      "memberCount": 650,
+      "maxCapacity": 800,
+      "features": [
+        "36-hole oceanfront golf course",
+        "Golf academy",
+        "Pro shop",
+        "Oceanview clubhouse",
+        "Event terraces",
+        "Golf cart fleet",
+        "Caddie services"
+      ],
+      "amenities": {
+        "golf": true,
+        "tennis": false,
+        "swimming": true,
+        "dining": true,
+        "spa": false,
+        "fitness": true,
+        "events": true
+      },
+      "membershipTiers": ["Green", "Gold", "Platinum"],
+      "settings": {
+        "timezone": "America/Los_Angeles",
+        "businessHours": {
+          "monday": "5:30-20:00",
+          "tuesday": "5:30-20:00",
+          "wednesday": "5:30-20:00",
+          "thursday": "5:30-20:00",
+          "friday": "5:30-21:00",
+          "saturday": "5:30-21:00",
+          "sunday": "6:00-20:00"
+        },
+        "contactInfo": {
+          "phone": "+1-310-555-0002",
+          "email": "info@oceanview.club",
+          "website": "https://oceanview.club"
+        }
+      }
+    },
+    {
+      "id": "club-003",
+      "name": "Metropolitan Tennis Club",
+      "type": "athletic-club",
+      "established": "1940",
+      "location": {
+        "address": "750 Tennis Court Lane",
+        "city": "Beverly Hills",
+        "state": "California",
+        "zipCode": "90212",
+        "country": "United States",
+        "coordinates": {
+          "latitude": 34.0676,
+          "longitude": -118.3988
+        }
+      },
+      "memberCount": 420,
+      "maxCapacity": 500,
+      "features": [
+        "12 professional tennis courts",
+        "Indoor/outdoor courts",
+        "Tennis academy",
+        "Pro shop",
+        "Fitness center",
+        "Juice bar",
+        "Locker rooms"
+      ],
+      "amenities": {
+        "golf": false,
+        "tennis": true,
+        "swimming": false,
+        "dining": true,
+        "spa": false,
+        "fitness": true,
+        "events": true
+      },
+      "membershipTiers": ["Basic", "Premium", "Elite"],
+      "settings": {
+        "timezone": "America/Los_Angeles",
+        "businessHours": {
+          "monday": "6:00-22:00",
+          "tuesday": "6:00-22:00",
+          "wednesday": "6:00-22:00",
+          "thursday": "6:00-22:00",
+          "friday": "6:00-22:00",
+          "saturday": "7:00-21:00",
+          "sunday": "7:00-20:00"
+        },
+        "contactInfo": {
+          "phone": "+1-310-555-0003",
+          "email": "info@metropolitan.club",
+          "website": "https://metropolitan.club"
+        }
+      }
+    },
+    {
+      "id": "club-004",
+      "name": "Grandview Athletic Club",
+      "type": "athletic-club",
+      "established": "1955",
+      "location": {
+        "address": "1200 Grandview Avenue",
+        "city": "Manhattan",
+        "state": "New York",
+        "zipCode": "10001",
+        "country": "United States",
+        "coordinates": {
+          "latitude": 40.7505,
+          "longitude": -73.9934
+        }
+      },
+      "memberCount": 1200,
+      "maxCapacity": 1500,
+      "features": [
+        "State-of-the-art fitness center",
+        "Indoor Olympic pool",
+        "Basketball courts",
+        "Squash courts",
+        "Rock climbing wall",
+        "Spa and wellness center",
+        "Business center"
+      ],
+      "amenities": {
+        "golf": false,
+        "tennis": true,
+        "swimming": true,
+        "dining": true,
+        "spa": true,
+        "fitness": true,
+        "events": true
+      },
+      "membershipTiers": ["Silver", "Gold", "Platinum", "Diamond"],
+      "settings": {
+        "timezone": "America/New_York",
+        "businessHours": {
+          "monday": "5:00-23:00",
+          "tuesday": "5:00-23:00",
+          "wednesday": "5:00-23:00",
+          "thursday": "5:00-23:00",
+          "friday": "5:00-22:00",
+          "saturday": "6:00-22:00",
+          "sunday": "7:00-21:00"
+        },
+        "contactInfo": {
+          "phone": "+1-212-555-0004",
+          "email": "info@grandview.club",
+          "website": "https://grandview.club"
+        }
+      }
+    },
+    {
+      "id": "club-005",
+      "name": "Prestige City Club",
+      "type": "city-club",
+      "established": "1890",
+      "location": {
+        "address": "500 Prestige Plaza",
+        "city": "SoHo",
+        "state": "New York",
+        "zipCode": "10012",
+        "country": "United States",
+        "coordinates": {
+          "latitude": 40.7223,
+          "longitude": -74.0030
+        }
+      },
+      "memberCount": 380,
+      "maxCapacity": 450,
+      "features": [
+        "Historic building",
+        "Fine dining restaurant",
+        "Private dining rooms",
+        "Library and reading rooms",
+        "Art gallery",
+        "Wine cellar",
+        "Cigar lounge"
+      ],
+      "amenities": {
+        "golf": false,
+        "tennis": false,
+        "swimming": false,
+        "dining": true,
+        "spa": false,
+        "fitness": false,
+        "events": true
+      },
+      "membershipTiers": ["Associate", "Full", "Life"],
+      "settings": {
+        "timezone": "America/New_York",
+        "businessHours": {
+          "monday": "11:00-22:00",
+          "tuesday": "11:00-22:00",
+          "wednesday": "11:00-22:00",
+          "thursday": "11:00-23:00",
+          "friday": "11:00-24:00",
+          "saturday": "11:00-24:00",
+          "sunday": "12:00-20:00"
+        },
+        "contactInfo": {
+          "phone": "+1-212-555-0005",
+          "email": "info@prestige.club",
+          "website": "https://prestige.club"
+        }
+      }
+    },
+    {
+      "id": "club-006",
+      "name": "Elite Dining Club",
+      "type": "dining-club",
+      "established": "1965",
+      "location": {
+        "address": "1750 Culinary Boulevard",
+        "city": "Napa Valley",
+        "state": "California",
+        "zipCode": "94558",
+        "country": "United States",
+        "coordinates": {
+          "latitude": 38.2975,
+          "longitude": -122.2869
+        }
+      },
+      "memberCount": 200,
+      "maxCapacity": 250,
+      "features": [
+        "Michelin-starred restaurant",
+        "Chef's table experiences",
+        "Wine cellar (10,000+ bottles)",
+        "Cooking classes",
+        "Private dining rooms",
+        "Sommelier services",
+        "Culinary events"
+      ],
+      "amenities": {
+        "golf": false,
+        "tennis": false,
+        "swimming": false,
+        "dining": true,
+        "spa": false,
+        "fitness": false,
+        "events": true
+      },
+      "membershipTiers": ["Gourmet", "Epicurean", "Master"],
+      "settings": {
+        "timezone": "America/Los_Angeles",
+        "businessHours": {
+          "monday": "17:00-22:00",
+          "tuesday": "17:00-22:00",
+          "wednesday": "17:00-22:00",
+          "thursday": "17:00-22:00",
+          "friday": "17:00-23:00",
+          "saturday": "17:00-23:00",
+          "sunday": "17:00-21:00"
+        },
+        "contactInfo": {
+          "phone": "+1-707-555-0006",
+          "email": "info@elite.club",
+          "website": "https://elite.club"
+        }
+      }
+    },
+    {
+      "id": "club-007",
+      "name": "Harmony Wellness Club",
+      "type": "wellness-club",
+      "established": "1995",
+      "location": {
+        "address": "300 Wellness Way",
+        "city": "Sedona",
+        "state": "Arizona",
+        "zipCode": "86336",
+        "country": "United States",
+        "coordinates": {
+          "latitude": 34.8697,
+          "longitude": -111.7610
+        }
+      },
+      "memberCount": 350,
+      "maxCapacity": 400,
+      "features": [
+        "Full-service spa",
+        "Yoga and meditation studios",
+        "Wellness consultations",
+        "Organic juice bar",
+        "Meditation gardens",
+        "Holistic treatments",
+        "Wellness workshops"
+      ],
+      "amenities": {
+        "golf": false,
+        "tennis": false,
+        "swimming": true,
+        "dining": true,
+        "spa": true,
+        "fitness": true,
+        "events": true
+      },
+      "membershipTiers": ["Harmony", "Balance", "Enlightened"],
+      "settings": {
+        "timezone": "America/Phoenix",
+        "businessHours": {
+          "monday": "6:00-21:00",
+          "tuesday": "6:00-21:00",
+          "wednesday": "6:00-21:00",
+          "thursday": "6:00-21:00",
+          "friday": "6:00-21:00",
+          "saturday": "7:00-20:00",
+          "sunday": "7:00-19:00"
+        },
+        "contactInfo": {
+          "phone": "+1-928-555-0007",
+          "email": "info@harmony.club",
+          "website": "https://harmony.club"
+        }
+      }
+    },
+    {
+      "id": "club-008",
+      "name": "Champions Sports Club",
+      "type": "athletic-club",
+      "established": "1988",
+      "location": {
+        "address": "500 Champion Drive",
+        "city": "Miami",
+        "state": "Florida",
+        "zipCode": "33101",
+        "country": "United States",
+        "coordinates": {
+          "latitude": 25.7743,
+          "longitude": -80.1937
+        }
+      },
+      "memberCount": 900,
+      "maxCapacity": 1100,
+      "features": [
+        "Multi-sport facilities",
+        "Professional training centers",
+        "Sports medicine clinic",
+        "Performance testing lab",
+        "Recovery centers",
+        "Nutrition counseling",
+        "Sports psychology"
+      ],
+      "amenities": {
+        "golf": true,
+        "tennis": true,
+        "swimming": true,
+        "dining": true,
+        "spa": true,
+        "fitness": true,
+        "events": true
+      },
+      "membershipTiers": ["Athlete", "Champion", "Elite"],
+      "settings": {
+        "timezone": "America/New_York",
+        "businessHours": {
+          "monday": "5:00-23:00",
+          "tuesday": "5:00-23:00",
+          "wednesday": "5:00-23:00",
+          "thursday": "5:00-23:00",
+          "friday": "5:00-22:00",
+          "saturday": "6:00-22:00",
+          "sunday": "7:00-21:00"
+        },
+        "contactInfo": {
+          "phone": "+1-305-555-0008",
+          "email": "info@champion.club",
+          "website": "https://champion.club"
+        }
+      }
+    },
+    {
+      "id": "club-009",
+      "name": "Luxury Resort Club",
+      "type": "resort-club",
+      "established": "1975",
+      "location": {
+        "address": "1000 Luxury Lane",
+        "city": "Aspen",
+        "state": "Colorado",
+        "zipCode": "81611",
+        "country": "United States",
+        "coordinates": {
+          "latitude": 39.1911,
+          "longitude": -106.8175
+        }
+      },
+      "memberCount": 300,
+      "maxCapacity": 350,
+      "features": [
+        "Luxury accommodations",
+        "World-class spa",
+        "Fine dining restaurants",
+        "Private ski access",
+        "Concierge services",
+        "Helicopter pad",
+        "Exclusive events"
+      ],
+      "amenities": {
+        "golf": true,
+        "tennis": true,
+        "swimming": true,
+        "dining": true,
+        "spa": true,
+        "fitness": true,
+        "events": true
+      },
+      "membershipTiers": ["Luxury", "Ultra", "Supreme"],
+      "settings": {
+        "timezone": "America/Denver",
+        "businessHours": {
+          "monday": "24/7",
+          "tuesday": "24/7",
+          "wednesday": "24/7",
+          "thursday": "24/7",
+          "friday": "24/7",
+          "saturday": "24/7",
+          "sunday": "24/7"
+        },
+        "contactInfo": {
+          "phone": "+1-970-555-0009",
+          "email": "info@luxury.club",
+          "website": "https://luxury.club"
+        }
+      }
+    },
+    {
+      "id": "club-010",
+      "name": "Heritage Society Club",
+      "type": "society-club",
+      "established": "1876",
+      "location": {
+        "address": "200 Heritage Hill",
+        "city": "Boston",
+        "state": "Massachusetts",
+        "zipCode": "02108",
+        "country": "United States",
+        "coordinates": {
+          "latitude": 42.3601,
+          "longitude": -71.0589
+        }
+      },
+      "memberCount": 450,
+      "maxCapacity": 500,
+      "features": [
+        "Historic building (1876)",
+        "Extensive library",
+        "Museum collection",
+        "Genealogy services",
+        "Historical archives",
+        "Lecture halls",
+        "Traditional dining"
+      ],
+      "amenities": {
+        "golf": false,
+        "tennis": false,
+        "swimming": false,
+        "dining": true,
+        "spa": false,
+        "fitness": false,
+        "events": true
+      },
+      "membershipTiers": ["Heritage", "Legacy", "Founding"],
+      "settings": {
+        "timezone": "America/New_York",
+        "businessHours": {
+          "monday": "9:00-20:00",
+          "tuesday": "9:00-20:00",
+          "wednesday": "9:00-20:00",
+          "thursday": "9:00-21:00",
+          "friday": "9:00-22:00",
+          "saturday": "10:00-22:00",
+          "sunday": "11:00-18:00"
+        },
+        "contactInfo": {
+          "phone": "+1-617-555-0010",
+          "email": "info@heritage.club",
+          "website": "https://heritage.club"
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-001",
+      "title": "Annual Wine & Dine Gala",
+      "description": "An exquisite evening featuring rare wines paired with gourmet cuisine prepared by our Michelin-starred chef. Live jazz ensemble and silent auction for charity.",
+      "type": "dining",
+      "startDate": "2024-02-14T19:00:00Z",
+      "endDate": "2024-02-14T23:00:00Z",
+      "location": "Grand Ballroom",
+      "clubId": "club-001",
+      "capacity": 120,
+      "currentRegistrations": 95,
+      "pricing": 295.00,
+      "category": "Premium",
+      "dressCode": "Black Tie",
+      "features": ["Live Music", "Valet Parking", "Gift Bags"],
+      "organizer": "ca-001",
+      "status": "published",
+      "tags": ["wine", "dining", "charity", "music"]
+    },
+    {
+      "id": "evt-002",
+      "title": "Championship Golf Tournament",
+      "description": "36-hole tournament on our championship course. Open to all handicap levels with flights for different skill groups. Lunch and awards ceremony included.",
+      "type": "sports",
+      "startDate": "2024-02-20T07:00:00Z",
+      "endDate": "2024-02-20T17:00:00Z",
+      "location": "Championship Golf Course",
+      "clubId": "club-002",
+      "capacity": 144,
+      "currentRegistrations": 128,
+      "pricing": 185.00,
+      "category": "Sports",
+      "dressCode": "Golf Attire",
+      "features": ["Cart Included", "Lunch", "Prizes"],
+      "organizer": "ca-002",
+      "status": "published",
+      "tags": ["golf", "tournament", "competition", "networking"]
+    },
+    {
+      "id": "evt-003",
+      "title": "Tennis Pro-Am Exhibition",
+      "description": "Watch our tennis professionals compete against celebrity guests. Interactive clinics and meet-and-greet opportunities with the pros.",
+      "type": "sports",
+      "startDate": "2024-02-25T14:00:00Z",
+      "endDate": "2024-02-25T18:00:00Z",
+      "location": "Center Court",
+      "clubId": "club-003",
+      "capacity": 200,
+      "currentRegistrations": 156,
+      "pricing": 75.00,
+      "category": "Exhibition",
+      "dressCode": "Tennis Whites Preferred",
+      "features": ["Pro Clinic", "Autographs", "Refreshments"],
+      "organizer": "ca-003",
+      "status": "published",
+      "tags": ["tennis", "exhibition", "professional", "clinic"]
+    },
+    {
+      "id": "evt-004",
+      "title": "Wellness & Mindfulness Retreat",
+      "description": "Full-day retreat featuring yoga sessions, meditation workshops, nutritional guidance, and spa treatments. Led by certified wellness experts.",
+      "type": "wellness",
+      "startDate": "2024-03-05T08:00:00Z",
+      "endDate": "2024-03-05T18:00:00Z",
+      "location": "Wellness Center & Gardens",
+      "clubId": "club-007",
+      "capacity": 50,
+      "currentRegistrations": 42,
+      "pricing": 325.00,
+      "category": "Wellness",
+      "dressCode": "Comfortable Activewear",
+      "features": ["Spa Treatments", "Healthy Meals", "Take-home Kit"],
+      "organizer": "ca-007",
+      "status": "published",
+      "tags": ["wellness", "yoga", "meditation", "spa", "retreat"]
+    },
+    {
+      "id": "evt-005",
+      "title": "Cultural Art Exhibition Opening",
+      "description": "Private viewing of contemporary art exhibition featuring local and international artists. Wine reception and artist meet-and-greet.",
+      "type": "cultural",
+      "startDate": "2024-03-10T18:00:00Z",
+      "endDate": "2024-03-10T21:00:00Z",
+      "location": "Art Gallery",
+      "clubId": "club-005",
+      "capacity": 80,
+      "currentRegistrations": 67,
+      "pricing": 125.00,
+      "category": "Cultural",
+      "dressCode": "Cocktail Attire",
+      "features": ["Artist Meet-and-Greet", "Wine Reception", "Catalog"],
+      "organizer": "ca-005",
+      "status": "published",
+      "tags": ["art", "culture", "exhibition", "wine", "networking"]
+    },
+    {
+      "id": "evt-006",
+      "title": "Master Chef Cooking Class",
+      "description": "Hands-on cooking class with our executive chef. Learn to prepare a three-course gourmet meal using seasonal ingredients. Includes recipe cards and wine pairings.",
+      "type": "culinary",
+      "startDate": "2024-03-15T15:00:00Z",
+      "endDate": "2024-03-15T19:00:00Z",
+      "location": "Teaching Kitchen",
+      "clubId": "club-006",
+      "capacity": 16,
+      "currentRegistrations": 16,
+      "pricing": 195.00,
+      "category": "Culinary",
+      "dressCode": "Aprons Provided",
+      "features": ["Recipe Cards", "Wine Pairings", "Take-home Ingredients"],
+      "organizer": "ca-006",
+      "status": "waitlist",
+      "tags": ["cooking", "chef", "culinary", "wine", "education"]
+    },
+    {
+      "id": "evt-007",
+      "title": "Business Networking Breakfast",
+      "description": "Monthly networking event for business professionals. Guest speaker on industry trends, followed by structured networking and continental breakfast.",
+      "type": "business",
+      "startDate": "2024-03-22T07:30:00Z",
+      "endDate": "2024-03-22T09:30:00Z",
+      "location": "Executive Conference Room",
+      "clubId": "club-004",
+      "capacity": 45,
+      "currentRegistrations": 38,
+      "pricing": 55.00,
+      "category": "Business",
+      "dressCode": "Business Professional",
+      "features": ["Guest Speaker", "Business Cards Exchange", "Breakfast"],
+      "organizer": "ca-004",
+      "status": "published",
+      "tags": ["business", "networking", "breakfast", "speaker", "professional"]
+    },
+    {
+      "id": "evt-008",
+      "title": "Family Fun Day",
+      "description": "Special event for members and their families. Activities include pool games, mini-golf, kids' activities, BBQ lunch, and family photo sessions.",
+      "type": "family",
+      "startDate": "2024-03-30T11:00:00Z",
+      "endDate": "2024-03-30T16:00:00Z",
+      "location": "Pool Area & Grounds",
+      "clubId": "club-008",
+      "capacity": 200,
+      "currentRegistrations": 145,
+      "pricing": 85.00,
+      "category": "Family",
+      "dressCode": "Casual/Swimwear",
+      "features": ["Kids Activities", "BBQ Lunch", "Family Photos"],
+      "organizer": "ca-008",
+      "status": "published",
+      "tags": ["family", "kids", "bbq", "pool", "photos", "fun"]
+    },
+    {
+      "id": "evt-009",
+      "title": "Exclusive Ski Weekend",
+      "description": "Three-day luxury ski weekend with professional instruction, equipment rental, gourmet meals, and après-ski entertainment. Limited to VIP members.",
+      "type": "travel",
+      "startDate": "2024-04-05T16:00:00Z",
+      "endDate": "2024-04-07T16:00:00Z",
+      "location": "Luxury Resort Slopes",
+      "clubId": "club-009",
+      "capacity": 24,
+      "currentRegistrations": 20,
+      "pricing": 1250.00,
+      "category": "Luxury",
+      "dressCode": "Ski Attire",
+      "features": ["Ski Instruction", "Equipment Rental", "Gourmet Meals", "Entertainment"],
+      "organizer": "ca-009",
+      "status": "published",
+      "tags": ["ski", "luxury", "weekend", "instruction", "vip"]
+    },
+    {
+      "id": "evt-010",
+      "title": "Historical Lecture Series",
+      "description": "Monthly lecture by renowned historian on 'The Evolution of American Clubs.' Includes Q&A session, refreshments, and access to special archival materials.",
+      "type": "educational",
+      "startDate": "2024-04-12T19:00:00Z",
+      "endDate": "2024-04-12T21:00:00Z",
+      "location": "Heritage Lecture Hall",
+      "clubId": "club-010",
+      "capacity": 75,
+      "currentRegistrations": 58,
+      "pricing": 35.00,
+      "category": "Educational",
+      "dressCode": "Smart Casual",
+      "features": ["Expert Lecturer", "Q&A Session", "Archival Access"],
+      "organizer": "ca-010",
+      "status": "published",
+      "tags": ["history", "lecture", "education", "archives", "heritage"]
+    }
+  ]
+}

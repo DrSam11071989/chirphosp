@@ -1,0 +1,1017 @@
+openapi: 3.0.3
+info:
+  title: Club & Hospitality Intelligence Platform API
+  description: |
+    Enterprise-grade microservices API for club and hospitality management.
+    
+    ## Features
+    - **JWT Authentication** with refresh tokens
+    - **Multi-Factor Authentication** (TOTP)
+    - **Role-Based Access Control** (RBAC)
+    - **Rate Limiting** and security controls
+    - **Real-time Analytics** and reporting
+    - **Event Management** with payment processing
+    - **Member Engagement** tracking
+    - **Feedback & Sentiment Analysis**
+    - **Multi-Club Management**
+    
+    ## Authentication
+    All endpoints (except public ones) require authentication via:
+    - **JWT Bearer Token**: `Authorization: Bearer <token>`
+    - **API Key**: `X-API-Key: <key>`
+    
+    ## Rate Limits
+    - **Login**: 5 attempts per 15 minutes per IP
+    - **Registration**: 3 attempts per hour per IP
+    - **API calls**: 1000 requests per hour per key
+    - **MFA**: 10 attempts per 5 minutes per user
+    
+    ## Error Handling
+    All errors follow a consistent format with HTTP status codes and structured error responses.
+    
+  version: 1.0.0
+  contact:
+    name: Chirp Platform Team
+    email: api-support@chirp-platform.com
+    url: https://docs.chirp-platform.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: https://chirp-platform.com/terms
+
+servers:
+  - url: https://api.chirp-platform.com/v1
+    description: Production server
+  - url: https://staging-api.chirp-platform.com/v1
+    description: Staging server
+  - url: http://localhost:3000/api
+    description: Development server
+
+security:
+  - BearerAuth: []
+  - ApiKeyAuth: []
+
+paths:
+  # ============================================================================
+  # AUTHENTICATION ENDPOINTS
+  # ============================================================================
+  
+  /auth/login:
+    post:
+      tags: [Authentication]
+      summary: User login
+      description: Authenticate user with email and password
+      operationId: login
+      security: [] # Public endpoint
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: user@example.com
+                password:
+                  type: string
+                  format: password
+                  minLength: 8
+                  example: securePassword123
+                rememberMe:
+                  type: boolean
+                  default: false
+                  description: Extend session duration
+            examples:
+              standard_login:
+                summary: Standard login
+                value:
+                  email: sarah.martinez@riverside.club
+                  password: demo123
+              admin_login:
+                summary: Admin login
+                value:
+                  email: admin@chirp.com
+                  password: admin123
+                  rememberMe: true
+      responses:
+        '200':
+          description: Login successful
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Unique request identifier
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    type: object
+                    properties:
+                      user:
+                        $ref: '#/components/schemas/User'
+                      tokens:
+                        $ref: '#/components/schemas/AuthTokens'
+                      mfaRequired:
+                        type: boolean
+                        example: false
+                      permissions:
+                        type: array
+                        items:
+                          type: string
+                        example: ["clubs:read", "members:write"]
+                  timestamp:
+                    type: string
+                    format: date-time
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /auth/logout:
+    post:
+      tags: [Authentication]
+      summary: User logout
+      description: Invalidate current session and tokens
+      operationId: logout
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                allDevices:
+                  type: boolean
+                  default: false
+                  description: Logout from all devices
+      responses:
+        '200':
+          description: Logout successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "Logged out successfully"
+                  timestamp:
+                    type: string
+                    format: date-time
+
+  /auth/refresh:
+    post:
+      tags: [Authentication]
+      summary: Refresh access token
+      description: Get new access token using refresh token
+      operationId: refreshToken
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties:
+                refreshToken:
+                  type: string
+                  example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+      responses:
+        '200':
+          description: Token refreshed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/AuthTokens'
+
+  /auth/mfa/setup:
+    post:
+      tags: [Multi-Factor Authentication]
+      summary: Setup MFA
+      description: Generate MFA secret and QR code for user
+      operationId: setupMFA
+      responses:
+        '200':
+          description: MFA setup initiated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      secret:
+                        type: string
+                        example: "JBSWY3DPEHPK3PXP"
+                      qrCode:
+                        type: string
+                        description: Base64 encoded QR code image
+                      backupCodes:
+                        type: array
+                        items:
+                          type: string
+                        example: ["123456789", "987654321"]
+
+  # ============================================================================
+  # USER MANAGEMENT ENDPOINTS
+  # ============================================================================
+  
+  /users/profile:
+    get:
+      tags: [Users]
+      summary: Get current user profile
+      description: Retrieve authenticated user's profile information
+      operationId: getCurrentUserProfile
+      responses:
+        '200':
+          description: User profile retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/UserProfile'
+
+    put:
+      tags: [Users]
+      summary: Update user profile
+      description: Update authenticated user's profile information
+      operationId: updateUserProfile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfileUpdate'
+      responses:
+        '200':
+          description: Profile updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/UserProfile'
+
+  # ============================================================================
+  # CLUB MANAGEMENT ENDPOINTS
+  # ============================================================================
+  
+  /clubs:
+    get:
+      tags: [Clubs]
+      summary: List clubs
+      description: Get paginated list of clubs (admin only)
+      operationId: listClubs
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: search
+          in: query
+          schema:
+            type: string
+          description: Search clubs by name or location
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, inactive, suspended]
+      responses:
+        '200':
+          description: Clubs retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Club'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+
+    post:
+      tags: [Clubs]
+      summary: Create new club
+      description: Create a new club (platform admin only)
+      operationId: createClub
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClubCreate'
+      responses:
+        '201':
+          description: Club created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/Club'
+
+  /clubs/{clubId}:
+    get:
+      tags: [Clubs]
+      summary: Get club details
+      description: Retrieve detailed information about a specific club
+      operationId: getClubById
+      parameters:
+        - $ref: '#/components/parameters/ClubId'
+      responses:
+        '200':
+          description: Club details retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/ClubDetailed'
+
+  # ============================================================================
+  # MEMBER MANAGEMENT ENDPOINTS
+  # ============================================================================
+  
+  /clubs/{clubId}/members:
+    get:
+      tags: [Members]
+      summary: List club members
+      description: Get paginated list of club members
+      operationId: listClubMembers
+      parameters:
+        - $ref: '#/components/parameters/ClubId'
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, inactive, suspended, pending]
+        - name: tier
+          in: query
+          schema:
+            type: string
+            enum: [standard, premium, executive, platinum, lifetime]
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Members retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Member'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+
+  # ============================================================================
+  # ANALYTICS ENDPOINTS
+  # ============================================================================
+  
+  /analytics/dashboard:
+    get:
+      tags: [Analytics]
+      summary: Get dashboard analytics
+      description: Retrieve key metrics and KPIs for dashboard
+      operationId: getDashboardAnalytics
+      parameters:
+        - name: clubId
+          in: query
+          schema:
+            type: string
+            format: uuid
+          description: Filter by specific club (admin only)
+        - name: period
+          in: query
+          schema:
+            type: string
+            enum: [day, week, month, quarter, year]
+            default: month
+      responses:
+        '200':
+          description: Analytics data retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/DashboardAnalytics'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT access token
+    
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API key for service-to-service communication
+
+  parameters:
+    ClubId:
+      name: clubId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: Unique club identifier
+      example: "123e4567-e89b-12d3-a456-426614174000"
+
+  schemas:
+    # ============================================================================
+    # CORE ENTITIES
+    # ============================================================================
+    
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: "123e4567-e89b-12d3-a456-426614174000"
+        email:
+          type: string
+          format: email
+          example: "user@example.com"
+        firstName:
+          type: string
+          example: "John"
+        lastName:
+          type: string
+          example: "Doe"
+        role:
+          type: string
+          enum: [platform_admin, club_admin, club_staff, club_member]
+          example: "club_member"
+        avatar:
+          type: string
+          format: uri
+          nullable: true
+        isActive:
+          type: boolean
+          example: true
+        lastLoginAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    UserProfile:
+      allOf:
+        - $ref: '#/components/schemas/User'
+        - type: object
+          properties:
+            phone:
+              type: string
+              example: "+1-555-123-4567"
+            dateOfBirth:
+              type: string
+              format: date
+              nullable: true
+            preferences:
+              type: object
+              properties:
+                theme:
+                  type: string
+                  enum: [light, dark, auto]
+                  default: light
+                notifications:
+                  type: object
+                  properties:
+                    email:
+                      type: boolean
+                      default: true
+                    sms:
+                      type: boolean
+                      default: false
+                    push:
+                      type: boolean
+                      default: true
+            memberships:
+              type: array
+              items:
+                $ref: '#/components/schemas/ClubMembership'
+
+    Club:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: "Riverside Country Club"
+        slug:
+          type: string
+          example: "riverside-country-club"
+        description:
+          type: string
+        address:
+          $ref: '#/components/schemas/Address'
+        phone:
+          type: string
+          example: "+1-555-123-4567"
+        email:
+          type: string
+          format: email
+        website:
+          type: string
+          format: uri
+        establishedYear:
+          type: integer
+          example: 1925
+        clubType:
+          type: string
+          example: "Country Club"
+        status:
+          type: string
+          enum: [active, inactive, suspended, pending]
+        subscriptionPlan:
+          type: string
+          enum: [basic, standard, premium, enterprise]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ClubDetailed:
+      allOf:
+        - $ref: '#/components/schemas/Club'
+        - type: object
+          properties:
+            memberCount:
+              type: integer
+              example: 2847
+            staffCount:
+              type: integer
+              example: 156
+            amenities:
+              type: array
+              items:
+                type: string
+              example: ["Golf Course", "Tennis Courts", "Spa"]
+            integrations:
+              type: object
+              additionalProperties:
+                type: object
+                properties:
+                  connected:
+                    type: boolean
+                  lastSync:
+                    type: string
+                    format: date-time
+                    nullable: true
+
+    Member:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        user:
+          $ref: '#/components/schemas/User'
+        membershipNumber:
+          type: string
+          example: "RCC-PLAT-001"
+        membershipTier:
+          type: string
+          enum: [standard, premium, executive, platinum, lifetime]
+        status:
+          type: string
+          enum: [active, inactive, suspended, pending, expired]
+        joinedAt:
+          type: string
+          format: date-time
+        expiresAt:
+          type: string
+          format: date-time
+          nullable: true
+        engagementScore:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 100
+          example: 87.5
+
+    ClubMembership:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        club:
+          $ref: '#/components/schemas/Club'
+        membershipNumber:
+          type: string
+        membershipTier:
+          type: string
+          enum: [standard, premium, executive, platinum, lifetime]
+        status:
+          type: string
+          enum: [active, inactive, suspended, pending, expired]
+        joinedAt:
+          type: string
+          format: date-time
+
+    # ============================================================================
+    # AUTHENTICATION & AUTHORIZATION
+    # ============================================================================
+    
+    AuthTokens:
+      type: object
+      properties:
+        accessToken:
+          type: string
+          description: JWT access token
+          example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+        refreshToken:
+          type: string
+          description: Refresh token for obtaining new access tokens
+          example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+        expiresIn:
+          type: integer
+          description: Access token expiration time in seconds
+          example: 3600
+        tokenType:
+          type: string
+          example: "Bearer"
+
+    # ============================================================================
+    # ANALYTICS & REPORTING
+    # ============================================================================
+    
+    DashboardAnalytics:
+      type: object
+      properties:
+        overview:
+          type: object
+          properties:
+            totalMembers:
+              type: integer
+              example: 2847
+            activeMembers:
+              type: integer
+              example: 2698
+            newMembersThisMonth:
+              type: integer
+              example: 23
+            memberGrowthRate:
+              type: number
+              format: float
+              example: 8.2
+            avgSatisfactionScore:
+              type: number
+              format: float
+              example: 4.8
+            totalRevenue:
+              type: number
+              format: float
+              example: 485000
+            revenueGrowth:
+              type: number
+              format: float
+              example: 12.5
+        membershipBreakdown:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              count:
+                type: integer
+              percentage:
+                type: number
+                format: float
+        recentActivity:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              type:
+                type: string
+              description:
+                type: string
+              timestamp:
+                type: string
+                format: date-time
+              user:
+                type: object
+                properties:
+                  name:
+                    type: string
+                  avatar:
+                    type: string
+
+    # ============================================================================
+    # UTILITY SCHEMAS
+    # ============================================================================
+    
+    Address:
+      type: object
+      properties:
+        street:
+          type: string
+          example: "123 Main Street"
+        city:
+          type: string
+          example: "Beverly Hills"
+        state:
+          type: string
+          example: "CA"
+        zipCode:
+          type: string
+          example: "90210"
+        country:
+          type: string
+          example: "USA"
+
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+          minimum: 1
+          example: 1
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+          example: 20
+        total:
+          type: integer
+          example: 150
+        totalPages:
+          type: integer
+          example: 8
+        hasNext:
+          type: boolean
+          example: true
+        hasPrev:
+          type: boolean
+          example: false
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Error message
+        code:
+          type: string
+          description: Error code
+        details:
+          type: object
+          description: Additional error details
+          nullable: true
+        timestamp:
+          type: string
+          format: date-time
+        requestId:
+          type: string
+          description: Request ID for debugging
+
+    # ============================================================================
+    # REQUEST/RESPONSE SCHEMAS
+    # ============================================================================
+    
+    UserProfileUpdate:
+      type: object
+      properties:
+        firstName:
+          type: string
+          minLength: 1
+          maxLength: 100
+        lastName:
+          type: string
+          minLength: 1
+          maxLength: 100
+        phone:
+          type: string
+          pattern: '^\+?[1-9]\d{1,14}$'
+        dateOfBirth:
+          type: string
+          format: date
+        preferences:
+          type: object
+          properties:
+            theme:
+              type: string
+              enum: [light, dark, auto]
+            notifications:
+              type: object
+              properties:
+                email:
+                  type: boolean
+                sms:
+                  type: boolean
+                push:
+                  type: boolean
+
+    ClubCreate:
+      type: object
+      required: [name, address, clubType]
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 255
+        description:
+          type: string
+          maxLength: 1000
+        address:
+          $ref: '#/components/schemas/Address'
+        phone:
+          type: string
+        email:
+          type: string
+          format: email
+        website:
+          type: string
+          format: uri
+        establishedYear:
+          type: integer
+          minimum: 1800
+          maximum: 2024
+        clubType:
+          type: string
+          maxLength: 50
+
+  responses:
+    # ============================================================================
+    # STANDARD HTTP RESPONSES
+    # ============================================================================
+    
+    BadRequest:
+      description: Bad Request - Invalid input data
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: "Validation failed"
+            code: "VALIDATION_ERROR"
+            details:
+              email: "Invalid email format"
+              password: "Password must be at least 8 characters"
+            timestamp: "2024-01-01T12:00:00Z"
+
+    Unauthorized:
+      description: Unauthorized - Authentication required
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: "Authentication required"
+            code: "UNAUTHORIZED"
+            timestamp: "2024-01-01T12:00:00Z"
+
+    Forbidden:
+      description: Forbidden - Insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: "Insufficient permissions"
+            code: "FORBIDDEN"
+            timestamp: "2024-01-01T12:00:00Z"
+
+    NotFound:
+      description: Not Found - Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: "Resource not found"
+            code: "NOT_FOUND"
+            timestamp: "2024-01-01T12:00:00Z"
+
+    TooManyRequests:
+      description: Too Many Requests - Rate limit exceeded
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+          description: Seconds to wait before retrying
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: "Too many requests"
+            code: "RATE_LIMIT_EXCEEDED"
+            details:
+              retryAfter: 900
+              limit: 5
+              window: "15 minutes"
+            timestamp: "2024-01-01T12:00:00Z"
+
+    InternalError:
+      description: Internal Server Error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: "Internal server error"
+            code: "INTERNAL_ERROR"
+            requestId: "123e4567-e89b-12d3-a456-426614174000"
+            timestamp: "2024-01-01T12:00:00Z"
+
+tags:
+  - name: Authentication
+    description: User authentication and session management
+  - name: Multi-Factor Authentication
+    description: MFA setup and verification
+  - name: Users
+    description: User profile and account management
+  - name: Clubs
+    description: Club management and administration
+  - name: Members
+    description: Member management and engagement
+  - name: Events
+    description: Event creation and registration management
+  - name: Feedback
+    description: Feedback collection and sentiment analysis
+  - name: Analytics
+    description: Business intelligence and reporting
+  - name: Notifications
+    description: Multi-channel notification system
+
+externalDocs:
+  description: Complete API Documentation
+  url: https://docs.chirp-platform.com/api
